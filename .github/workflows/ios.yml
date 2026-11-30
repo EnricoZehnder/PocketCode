@@ -1,0 +1,164 @@
+name: iOS Build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test & package IPA
+    runs-on: macos-15
+    timeout-minutes: 75
+    env:
+      SCHEME: PocketCode
+      PROJECT: PocketCode.xcodeproj
+      BUNDLE_ID: com.enrixo.pocketcode
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_16.4*.app 2>/dev/null | head -1)
+          [ -z "$XCODE" ] && XCODE=$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+
+      - name: Version
+        id: version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then VERSION="${GITHUB_REF_NAME#v}"; else VERSION=$(grep -m1 'MARKETING_VERSION' project.yml | sed -E 's/.*"(.*)".*/\1/'); fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "build=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "Version $VERSION (${{ github.run_number }})"
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen >/dev/null
+          xcodegen generate
+
+      - name: Cache Swift packages
+        uses: actions/cache@v4
+        with:
+          path: SourcePackages
+          key: spm-${{ hashFiles('project.yml') }}
+
+      - name: Resolve packages
+        run: xcodebuild -resolvePackageDependencies -project "$PROJECT" -scheme "$SCHEME" -clonedSourcePackagesDirPath SourcePackages
+
+      - name: Build for device (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild build -project "$PROJECT" -scheme "$SCHEME" -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -clonedSourcePackagesDirPath SourcePackages -derivedDataPath build/device \
+            MARKETING_VERSION=${{ steps.version.outputs.version }} CURRENT_PROJECT_VERSION=${{ steps.version.outputs.build }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            2>&1 | tee build-device.log | grep -E "error:|warning: .*(nearly matches|Sendable|actor)|\*\* BUILD" | sort -u || true
+          grep -E "error:" -A4 build-device.log | grep -v "^--$" | head -300 || true
+          sed -n '/The following build commands failed/,$p' build-device.log | head -60
+          grep -q "\*\* BUILD SUCCEEDED \*\*" build-device.log
+
+      - name: Package IPA
+        run: |
+          APP=build/device/Build/Products/Release-iphoneos/PocketCode.app
+          test -d "$APP"
+          plutil -p "$APP/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|MinimumOSVersion"
+          lipo -info "$APP/PocketCode"
+          mkdir -p dist/Payload
+          cp -R "$APP" dist/Payload/
+          (cd dist && zip -qry PocketCode.ipa Payload && rm -rf Payload)
+          ls -la dist
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: PocketCode-ipa
+          path: dist/PocketCode.ipa
+          if-no-files-found: error
+
+      - name: Run tests (iOS Simulator)
+        run: |
+          set -o pipefail
+          DEVICE=$(xcrun simctl list devices available | grep -oE "iPhone 16 Pro \(" | head -1 | sed 's/ ($//')
+          [ -z "$DEVICE" ] && DEVICE=$(xcrun simctl list devices available | grep -oE "iPhone [0-9]+( Pro)?" | head -1)
+          echo "Testing on $DEVICE"
+          xcodebuild test -project "$PROJECT" -scheme "$SCHEME" -configuration Debug \
+            -destination "platform=iOS Simulator,name=$DEVICE" \
+            -clonedSourcePackagesDirPath SourcePackages -derivedDataPath build/sim \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed)|Executed|\*\* TEST" || true
+          grep -q "\*\* TEST SUCCEEDED \*\*" test.log
+
+      - name: Capture screenshots
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[screenshots]') }}
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone 16 Pro \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance dark
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+            --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+          xcrun simctl uninstall "$UDID" "$BUNDLE_ID" || true
+          xcrun simctl install "$UDID" build/sim/Build/Products/Debug-iphonesimulator/PocketCode.app
+          mkdir -p docs/screenshots
+          for screen in home projects editor preview split console palette settings; do
+            xcrun simctl terminate "$UDID" "$BUNDLE_ID" || true
+            xcrun simctl launch "$UDID" "$BUNDLE_ID" -demoScreen "$screen"
+            sleep 9
+            xcrun simctl io "$UDID" screenshot "docs/screenshots/$screen.png"
+          done
+          ls -la docs/screenshots
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          path: |
+            build-device.log
+            test.log
+          if-no-files-found: ignore
+
+      - name: Commit generated files
+        if: ${{ success() && github.event_name == 'push' && github.ref_type == 'branch' && (contains(github.event.head_commit.message, '[xcodeproj]') || contains(github.event.head_commit.message, '[screenshots]')) }}
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ "$MSG" == *"[xcodeproj]"* ]]; then git add -f PocketCode.xcodeproj; fi
+          if [ -d docs/screenshots ]; then git add docs/screenshots; fi
+          git diff --cached --quiet || (git commit -m "Update generated project files and screenshots" && git push)
+
+      - name: Publish release
+        if: ${{ success() && startsWith(github.ref, 'refs/tags/v') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=${{ steps.version.outputs.version }}
+          cp dist/PocketCode.ipa "dist/PocketCode-$VERSION.ipa"
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          cat >> notes.md <<'EOF'
+
+          ---
+
+          ### Install
+
+          1. Download **PocketCode-*.ipa** below.
+          2. Open **SideStore** or **AltStore** › *My Apps* › **+** and choose the file.
+          3. Free Apple IDs need a refresh every 7 days.
+
+          The IPA is unsigned, so SideStore/AltStore sign it with your own Apple ID. Requires iOS 17 or later.
+          EOF
+          gh release create "$GITHUB_REF_NAME" "dist/PocketCode-$VERSION.ipa" \
+            --title "PocketCode $VERSION" --notes-file notes.md --verify-tag

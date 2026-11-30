@@ -1,0 +1,33 @@
+{
+  "originHash" : "520178740c20e751130948e7123f467f17168bb0d49c4c04a864bc2aaaf1e443",
+  "pins" : [
+    {
+      "identity" : "runestone",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/simonbs/Runestone",
+      "state" : {
+        "branch" : "main",
+        "revision" : "d8d4a27152bc6981fef5a5daf8947e01a56514d7"
+      }
+    },
+    {
+      "identity" : "treesitterlanguages",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/simonbs/TreeSitterLanguages",
+      "state" : {
+        "branch" : "main",
+        "revision" : "0e7dc0e1791fdb3be615e1873f17446e7e0694dd"
+      }
+    },
+    {
+      "identity" : "zipfoundation",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/weichsel/ZIPFoundation",
+      "state" : {
+        "revision" : "e7048f0569f0ba37df26f8357f560b9d25e9a284",
+        "version" : "0.9.21"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -1,0 +1,973 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A9E7BC1EA77B4293B4E2FCC /* FileService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F6EDF7CF1EE6A91A10DAE9F /* FileService.swift */; };
+		0C78082812EF0D1CDBF10306 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9C135FAFB9D3ADBCFC2460B9 /* Assets.xcassets */; };
+		0CFEDC256BF160E42CEAF87E /* TreeSitterBashRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED9F9E39F4EA756F83125669 /* TreeSitterBashRunestone */; };
+		119BBDE22A07139856BEA848 /* marked.min.js in Resources */ = {isa = PBXBuildFile; fileRef = B4DAE37736F39EF880166765 /* marked.min.js */; };
+		13EB282917D76CDFC61C1563 /* prettier-markdown.js in Resources */ = {isa = PBXBuildFile; fileRef = A7B17B0D53C08FD7B87D5F9D /* prettier-markdown.js */; };
+		14DD3658D8B089176346CF24 /* TreeSitterSCSSRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = C5D6D9D1D067608CE29EAD2F /* TreeSitterSCSSRunestone */; };
+		15890648944C947048C1C678 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F6D837A3519CDED334F329F /* SettingsStore.swift */; };
+		16E903C85BC1D8971A341A0F /* TreeSitterTSXRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = F4C639AE97311A925F9C9854 /* TreeSitterTSXRunestone */; };
+		174CCF8EA04E07D22E2EF17D /* EditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A271BFE3F610D38E22347474 /* EditorModel.swift */; };
+		182D0D6961E402B4B7B6CBCA /* EditorThemes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24099975AC798A47F800C2AC /* EditorThemes.swift */; };
+		1D0487086ED9CDA21E87DBB7 /* prettier-typescript.js in Resources */ = {isa = PBXBuildFile; fileRef = EA534F75949F35887C45050C /* prettier-typescript.js */; };
+		206730B9E131764CFF1ECE01 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57D756C72D3F21E8D35C40CD /* TestSupport.swift */; };
+		2721C8952217C9B28524AD24 /* JSToolbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C4ED85AF27C9EA2E5833D39 /* JSToolbox.swift */; };
+		2D28F1BFDE8982A9EE1B3A4D /* FileAndCodecTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A225B421662DAEF49D08734 /* FileAndCodecTests.swift */; };
+		302D6E0C5E45DA421F92A369 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B96A5E7C70D09119F849C8B /* AppModel.swift */; };
+		32F23952ECF56E6599A9A1A0 /* TreeSitterYAMLRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = F48AF870890CF16744D9B302 /* TreeSitterYAMLRunestone */; };
+		34B6B26545365286361EAC38 /* TreeSitterCSharpRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 18DFBE3718EED39D08657977 /* TreeSitterCSharpRunestone */; };
+		38A8B56A9E0FDBEFA6461A4C /* BackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D858E7AEA00878F7F4D745E /* BackupService.swift */; };
+		46FF224EF3EF3143A750CFB1 /* TreeSitterTypeScriptRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 179F90AA7E4D3236F1B920DE /* TreeSitterTypeScriptRunestone */; };
+		4A6F40C5BA0D7FB8113A9E9D /* prettier-postcss.js in Resources */ = {isa = PBXBuildFile; fileRef = 2DAB9FB72B78D42AF563CCDB /* prettier-postcss.js */; };
+		4B2E24CC8A554480B3D8138E /* TextEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C285145D60140085F2C499DD /* TextEditing.swift */; };
+		4E85F0C45F659B6AE8535A0E /* GitHubClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C6ADE3498A4758604CD045E /* GitHubClient.swift */; };
+		512DD85ACDA590B4FB40C02E /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E977D843B2B8B102D5E0A4 /* Keychain.swift */; };
+		586E03F67F5C93E4BBBF06E1 /* TreeSitterJSONRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = BCBEEB02D7716967C8EF04BF /* TreeSitterJSONRunestone */; };
+		5877700FDCF4C2E6AC5CB2A9 /* LICENSE-marked.txt in Resources */ = {isa = PBXBuildFile; fileRef = 7A15F54F623D40062A4C3E4D /* LICENSE-marked.txt */; };
+		6D0856B262B850B6A850D170 /* TreeSitterCSSRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = FF1AA2338C07BDAD15C17013 /* TreeSitterCSSRunestone */; };
+		6DF097ACCBDB3FE5C84D1877 /* Runestone in Frameworks */ = {isa = PBXBuildFile; productRef = D09CFD6FAC8FF17844259C81 /* Runestone */; };
+		724DE716E9E2C583840B4850 /* CommandPaletteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C399BA97187A8E57D8C25A /* CommandPaletteView.swift */; };
+		76ACD022C207BE738D3B01F5 /* TreeSitterCPPRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 8DA510828310DCECF976A567 /* TreeSitterCPPRunestone */; };
+		7C59CCAAEDF543901947AF5C /* LanguageSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1468B3E2819B29F05E93F9 /* LanguageSupport.swift */; };
+		7CCF52B53A76D4CA938555DF /* PreviewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3A6AD4CB446B5263D1EDB6 /* PreviewScreen.swift */; };
+		7F0A27C0F3ABFBE4E346FDFF /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AE3EE4FEA8D5D0EB9CAB7C8 /* HomeView.swift */; };
+		7FBC2E0695E3CAF499728BC7 /* prettier-standalone.js in Resources */ = {isa = PBXBuildFile; fileRef = E92B2AE481561599D80BA587 /* prettier-standalone.js */; };
+		7FD2BEDFB1F9673FFF292EFF /* prettier-estree.js in Resources */ = {isa = PBXBuildFile; fileRef = DA46CBD589C3829EED9A9EF8 /* prettier-estree.js */; };
+		8436605E7F4FCF9A5CA8A923 /* TreeSitterHTMLRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 7A5257CD1845D3669F6DD764 /* TreeSitterHTMLRunestone */; };
+		84CD8B72EE33F12AD6BB56F0 /* ToolingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F39B4549A5EF417FE1FC21 /* ToolingTests.swift */; };
+		85410A0E4381A6F5B04F4D93 /* prettier-babel.js in Resources */ = {isa = PBXBuildFile; fileRef = 2DD35B933F3BD95DFB8726C0 /* prettier-babel.js */; };
+		8893D5E746DA63A486279793 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17D9B8912485A422748E203D /* AppSettings.swift */; };
+		8970E29EB5E08E44C77C25AD /* PreviewScripts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6546309FC3F2EF63E826637D /* PreviewScripts.swift */; };
+		8AFA9DCB0D1D0A84E2E3E610 /* TreeSitterSQLRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 2B1736E56B2EE74BC8E28557 /* TreeSitterSQLRunestone */; };
+		8CF6908670635EEF98D5FAF4 /* LanguageAndEditingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFABDDA0CFF87DF08E13B454 /* LanguageAndEditingTests.swift */; };
+		8EEF343C5ABD60AC908C0978 /* TreeSitterPHPRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 23818CDACEC1182A4FBA90CD /* TreeSitterPHPRunestone */; };
+		9104EA011C5EECE26929CE93 /* ConsoleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87EF6EB937B692378A51F76 /* ConsoleStore.swift */; };
+		93AABCDC4C374891598424CC /* PreviewServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD97227A7CFF7901AA233984 /* PreviewServer.swift */; };
+		984DE125EA7926E8B7E68F3B /* TreeSitterJavaScriptRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = E6D7966FD01E7F754899B2FF /* TreeSitterJavaScriptRunestone */; };
+		99984E0402E16DFD81FEFF7F /* TreeSitterCRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 51B364A191483F54BB61B256 /* TreeSitterCRunestone */; };
+		9C339A8DC9006A944EC1A6A0 /* ProjectStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFAB47085D09868E5ACC3FC5 /* ProjectStore.swift */; };
+		9F88C1B2D3436698F322BC9C /* sucrase.bundle.js in Resources */ = {isa = PBXBuildFile; fileRef = F5D10F2535CB3F7380AECB99 /* sucrase.bundle.js */; };
+		A07C55A722E231BFB95FC05D /* FileExplorerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572D3596EDCCF29F01397959 /* FileExplorerView.swift */; };
+		A42EB8146F8C3D419B9F76D5 /* TreeSitterSwiftRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = C596376B087064EC8D9C08A6 /* TreeSitterSwiftRunestone */; };
+		A92F0A94E7C6EB6A987FAD1E /* TreeSitterMarkdownInlineRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = A368E463D65D38C6CE715A3D /* TreeSitterMarkdownInlineRunestone */; };
+		AAECAE5BD513B5FCA88B4C40 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 250D8E4631D3E7D00CEDD954 /* ZIPFoundation */; };
+		AF6651332305931B073E467F /* LICENSE-sucrase.txt in Resources */ = {isa = PBXBuildFile; fileRef = 7658CD57F7DCE64180962561 /* LICENSE-sucrase.txt */; };
+		B6C19DCF93522D26475C19CE /* prettier-html.js in Resources */ = {isa = PBXBuildFile; fileRef = 8825091C6952522FCDE07CDB /* prettier-html.js */; };
+		B72E0B9D974E8B328217FB31 /* EditorScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F82AC8110F6AC4578C4FCC2B /* EditorScreen.swift */; };
+		B76A67DD1B7CA41CBC73F083 /* Project.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF2DFF8486F006FAA28543DE /* Project.swift */; };
+		B8121944277B99E38F206E7A /* GitHubModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E53B7A254167CBD5AF194925 /* GitHubModel.swift */; };
+		B9CC6B7FCD21F3680CCFBE67 /* KeyboardToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6462053795A45052F9935A0 /* KeyboardToolbar.swift */; };
+		BC3B2A65C4E6E6F78CB3292E /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 071742A38478938BE294ECB6 /* DesignSystem.swift */; };
+		C22E24A08C0E8ECC2493CDB6 /* TreeSitterJavaRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 550C859E14EFF5507F5511DF /* TreeSitterJavaRunestone */; };
+		C476D8D2CAF616253BCAA975 /* TreeSitterMarkdownRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = B6E0523E47049614170F23B4 /* TreeSitterMarkdownRunestone */; };
+		CD735A90DE9A73D2DCBFC460 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D07265B39B2300C92CB9FF /* Language.swift */; };
+		CDF5890261284C3FE7F284BB /* ProjectsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82319BEDFB6CBA546919036F /* ProjectsView.swift */; };
+		CEC9AF77E266C6BCF0B32E89 /* ZipService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A89E63AAB0E39A36DABF162 /* ZipService.swift */; };
+		D39AAD60BFB937D45B90A4EC /* LICENSE-prettier.txt in Resources */ = {isa = PBXBuildFile; fileRef = D9B145BA21E0C36DC99AF665 /* LICENSE-prettier.txt */; };
+		D90C6F0E7CF8F45DF38FFDDC /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7A8781E59079445377278BA /* SettingsView.swift */; };
+		DE7871F07B1CE0460DDA38B9 /* ConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 890721DF28DC579F2AEACA2A /* ConsoleView.swift */; };
+		E0A4724CD152C2FCEB9EF591 /* TemplateFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A8BDC3EDF06EA95C1E2876F /* TemplateFactory.swift */; };
+		E0FE3AF316A491FE3849C892 /* DebugLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70AD484E8C4283D33ABADDF6 /* DebugLog.swift */; };
+		E4D1D2A6BDFF784440509D70 /* GitHubViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 345C92213075F2E1CA49C33B /* GitHubViews.swift */; };
+		E69B626458F37783C1A7D8C5 /* PocketCodeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47838E0F906735BEE1FA4EE /* PocketCodeApp.swift */; };
+		ED157D7FD93A73B08AF9A7C8 /* prettier-yaml.js in Resources */ = {isa = PBXBuildFile; fileRef = C715D37367387E7C0AE999D4 /* prettier-yaml.js */; };
+		EE206ACCE2BA21FBFF100726 /* JSRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = D322DE9C944683D721DF5DBE /* JSRunner.swift */; };
+		F7C7DC4DEB8AD9525E726F2C /* PreviewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BD7BC68E59683CF15A7494E /* PreviewController.swift */; };
+		F8554EA25DAC4D6D245C1AC2 /* TreeSitterXMLRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 984E70C539B87B34CF37AD0F /* TreeSitterXMLRunestone */; };
+		F9B7C1F6E0650625676BC653 /* TextFileCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4FD0F0EC0C742055AC3F9F4 /* TextFileCodec.swift */; };
+		FA9426C83E191A8791B5475B /* EditorDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A29000CFCA209366DC5C9E /* EditorDocument.swift */; };
+		FB33D1AF6A5D8C682962C913 /* TreeSitterPythonRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 1DF8BA92D148F1B78C294444 /* TreeSitterPythonRunestone */; };
+		FB776E964DCDBDC4F20496C2 /* ProjectStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55C3AFD66B4DB7F3FDE60E9E /* ProjectStoreTests.swift */; };
+		FB80757FCC4FE6A23FC1EA9A /* PreviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2B0155E95C8EA79C7838A3 /* PreviewTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2B0F9B95D21C82CD4482162B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 72B8AA645EA276235E629BF8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2319DF1487FB856CDE54E057;
+			remoteInfo = PocketCode;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		071742A38478938BE294ECB6 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		17D9B8912485A422748E203D /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		1A8BDC3EDF06EA95C1E2876F /* TemplateFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateFactory.swift; sourceTree = "<group>"; };
+		1B96A5E7C70D09119F849C8B /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		1E2B0155E95C8EA79C7838A3 /* PreviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewTests.swift; sourceTree = "<group>"; };
+		24099975AC798A47F800C2AC /* EditorThemes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorThemes.swift; sourceTree = "<group>"; };
+		2A89E63AAB0E39A36DABF162 /* ZipService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZipService.swift; sourceTree = "<group>"; };
+		2C4ED85AF27C9EA2E5833D39 /* JSToolbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSToolbox.swift; sourceTree = "<group>"; };
+		2DAB9FB72B78D42AF563CCDB /* prettier-postcss.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "prettier-postcss.js"; sourceTree = "<group>"; };
+		2DD35B933F3BD95DFB8726C0 /* prettier-babel.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "prettier-babel.js"; sourceTree = "<group>"; };
+		345C92213075F2E1CA49C33B /* GitHubViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubViews.swift; sourceTree = "<group>"; };
+		3A225B421662DAEF49D08734 /* FileAndCodecTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileAndCodecTests.swift; sourceTree = "<group>"; };
+		3AE3EE4FEA8D5D0EB9CAB7C8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		4D858E7AEA00878F7F4D745E /* BackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupService.swift; sourceTree = "<group>"; };
+		55C3AFD66B4DB7F3FDE60E9E /* ProjectStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectStoreTests.swift; sourceTree = "<group>"; };
+		572D3596EDCCF29F01397959 /* FileExplorerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileExplorerView.swift; sourceTree = "<group>"; };
+		57D756C72D3F21E8D35C40CD /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+		5C6ADE3498A4758604CD045E /* GitHubClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubClient.swift; sourceTree = "<group>"; };
+		5F6D837A3519CDED334F329F /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		5F6EDF7CF1EE6A91A10DAE9F /* FileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileService.swift; sourceTree = "<group>"; };
+		62270738A536E9ABD36747BF /* PocketCode.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PocketCode.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6546309FC3F2EF63E826637D /* PreviewScripts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewScripts.swift; sourceTree = "<group>"; };
+		70AD484E8C4283D33ABADDF6 /* DebugLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugLog.swift; sourceTree = "<group>"; };
+		74C399BA97187A8E57D8C25A /* CommandPaletteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandPaletteView.swift; sourceTree = "<group>"; };
+		7658CD57F7DCE64180962561 /* LICENSE-sucrase.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE-sucrase.txt"; sourceTree = "<group>"; };
+		7A15F54F623D40062A4C3E4D /* LICENSE-marked.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE-marked.txt"; sourceTree = "<group>"; };
+		7BD7BC68E59683CF15A7494E /* PreviewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewController.swift; sourceTree = "<group>"; };
+		82319BEDFB6CBA546919036F /* ProjectsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectsView.swift; sourceTree = "<group>"; };
+		8825091C6952522FCDE07CDB /* prettier-html.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "prettier-html.js"; sourceTree = "<group>"; };
+		890721DF28DC579F2AEACA2A /* ConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleView.swift; sourceTree = "<group>"; };
+		9C135FAFB9D3ADBCFC2460B9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1F39B4549A5EF417FE1FC21 /* ToolingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolingTests.swift; sourceTree = "<group>"; };
+		A271BFE3F610D38E22347474 /* EditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorModel.swift; sourceTree = "<group>"; };
+		A2E977D843B2B8B102D5E0A4 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
+		A7A8781E59079445377278BA /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A7B17B0D53C08FD7B87D5F9D /* prettier-markdown.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "prettier-markdown.js"; sourceTree = "<group>"; };
+		A87EF6EB937B692378A51F76 /* ConsoleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleStore.swift; sourceTree = "<group>"; };
+		AD97227A7CFF7901AA233984 /* PreviewServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewServer.swift; sourceTree = "<group>"; };
+		B1D07265B39B2300C92CB9FF /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
+		B4DAE37736F39EF880166765 /* marked.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = marked.min.js; sourceTree = "<group>"; };
+		BEF36AEAF937EBE27049973E /* PocketCodeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PocketCodeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C285145D60140085F2C499DD /* TextEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditing.swift; sourceTree = "<group>"; };
+		C4FD0F0EC0C742055AC3F9F4 /* TextFileCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFileCodec.swift; sourceTree = "<group>"; };
+		C6462053795A45052F9935A0 /* KeyboardToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardToolbar.swift; sourceTree = "<group>"; };
+		C715D37367387E7C0AE999D4 /* prettier-yaml.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "prettier-yaml.js"; sourceTree = "<group>"; };
+		CF1468B3E2819B29F05E93F9 /* LanguageSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSupport.swift; sourceTree = "<group>"; };
+		D322DE9C944683D721DF5DBE /* JSRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSRunner.swift; sourceTree = "<group>"; };
+		D9B145BA21E0C36DC99AF665 /* LICENSE-prettier.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE-prettier.txt"; sourceTree = "<group>"; };
+		DA46CBD589C3829EED9A9EF8 /* prettier-estree.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "prettier-estree.js"; sourceTree = "<group>"; };
+		DE3A6AD4CB446B5263D1EDB6 /* PreviewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewScreen.swift; sourceTree = "<group>"; };
+		DF2DFF8486F006FAA28543DE /* Project.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Project.swift; sourceTree = "<group>"; };
+		DFABDDA0CFF87DF08E13B454 /* LanguageAndEditingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageAndEditingTests.swift; sourceTree = "<group>"; };
+		E47838E0F906735BEE1FA4EE /* PocketCodeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketCodeApp.swift; sourceTree = "<group>"; };
+		E53B7A254167CBD5AF194925 /* GitHubModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubModel.swift; sourceTree = "<group>"; };
+		E92B2AE481561599D80BA587 /* prettier-standalone.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "prettier-standalone.js"; sourceTree = "<group>"; };
+		EA534F75949F35887C45050C /* prettier-typescript.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "prettier-typescript.js"; sourceTree = "<group>"; };
+		F5D10F2535CB3F7380AECB99 /* sucrase.bundle.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = sucrase.bundle.js; sourceTree = "<group>"; };
+		F7A29000CFCA209366DC5C9E /* EditorDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorDocument.swift; sourceTree = "<group>"; };
+		F82AC8110F6AC4578C4FCC2B /* EditorScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorScreen.swift; sourceTree = "<group>"; };
+		FFAB47085D09868E5ACC3FC5 /* ProjectStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectStore.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		234F021366075481539E84DF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6DF097ACCBDB3FE5C84D1877 /* Runestone in Frameworks */,
+				AAECAE5BD513B5FCA88B4C40 /* ZIPFoundation in Frameworks */,
+				0CFEDC256BF160E42CEAF87E /* TreeSitterBashRunestone in Frameworks */,
+				99984E0402E16DFD81FEFF7F /* TreeSitterCRunestone in Frameworks */,
+				76ACD022C207BE738D3B01F5 /* TreeSitterCPPRunestone in Frameworks */,
+				34B6B26545365286361EAC38 /* TreeSitterCSharpRunestone in Frameworks */,
+				6D0856B262B850B6A850D170 /* TreeSitterCSSRunestone in Frameworks */,
+				8436605E7F4FCF9A5CA8A923 /* TreeSitterHTMLRunestone in Frameworks */,
+				C22E24A08C0E8ECC2493CDB6 /* TreeSitterJavaRunestone in Frameworks */,
+				984DE125EA7926E8B7E68F3B /* TreeSitterJavaScriptRunestone in Frameworks */,
+				586E03F67F5C93E4BBBF06E1 /* TreeSitterJSONRunestone in Frameworks */,
+				C476D8D2CAF616253BCAA975 /* TreeSitterMarkdownRunestone in Frameworks */,
+				A92F0A94E7C6EB6A987FAD1E /* TreeSitterMarkdownInlineRunestone in Frameworks */,
+				8EEF343C5ABD60AC908C0978 /* TreeSitterPHPRunestone in Frameworks */,
+				FB33D1AF6A5D8C682962C913 /* TreeSitterPythonRunestone in Frameworks */,
+				14DD3658D8B089176346CF24 /* TreeSitterSCSSRunestone in Frameworks */,
+				8AFA9DCB0D1D0A84E2E3E610 /* TreeSitterSQLRunestone in Frameworks */,
+				A42EB8146F8C3D419B9F76D5 /* TreeSitterSwiftRunestone in Frameworks */,
+				16E903C85BC1D8971A341A0F /* TreeSitterTSXRunestone in Frameworks */,
+				46FF224EF3EF3143A750CFB1 /* TreeSitterTypeScriptRunestone in Frameworks */,
+				F8554EA25DAC4D6D245C1AC2 /* TreeSitterXMLRunestone in Frameworks */,
+				32F23952ECF56E6599A9A1A0 /* TreeSitterYAMLRunestone in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A4DEC9B1B8929575133550B /* GitHub */ = {
+			isa = PBXGroup;
+			children = (
+				5C6ADE3498A4758604CD045E /* GitHubClient.swift */,
+				E53B7A254167CBD5AF194925 /* GitHubModel.swift */,
+				345C92213075F2E1CA49C33B /* GitHubViews.swift */,
+				A2E977D843B2B8B102D5E0A4 /* Keychain.swift */,
+			);
+			path = GitHub;
+			sourceTree = "<group>";
+		};
+		14A8CA0C5E20F890A684A07F /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				A7A8781E59079445377278BA /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		1FB11D3956FB5978C9E97267 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				17D9B8912485A422748E203D /* AppSettings.swift */,
+				B1D07265B39B2300C92CB9FF /* Language.swift */,
+				DF2DFF8486F006FAA28543DE /* Project.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		257BCA704EFA109F857D3BC1 /* Preview */ = {
+			isa = PBXGroup;
+			children = (
+				A87EF6EB937B692378A51F76 /* ConsoleStore.swift */,
+				890721DF28DC579F2AEACA2A /* ConsoleView.swift */,
+				7BD7BC68E59683CF15A7494E /* PreviewController.swift */,
+				DE3A6AD4CB446B5263D1EDB6 /* PreviewScreen.swift */,
+				6546309FC3F2EF63E826637D /* PreviewScripts.swift */,
+				AD97227A7CFF7901AA233984 /* PreviewServer.swift */,
+			);
+			path = Preview;
+			sourceTree = "<group>";
+		};
+		25BB47FBCD53D0DF403567DC /* PocketCodeTests */ = {
+			isa = PBXGroup;
+			children = (
+				3A225B421662DAEF49D08734 /* FileAndCodecTests.swift */,
+				DFABDDA0CFF87DF08E13B454 /* LanguageAndEditingTests.swift */,
+				1E2B0155E95C8EA79C7838A3 /* PreviewTests.swift */,
+				55C3AFD66B4DB7F3FDE60E9E /* ProjectStoreTests.swift */,
+				57D756C72D3F21E8D35C40CD /* TestSupport.swift */,
+				A1F39B4549A5EF417FE1FC21 /* ToolingTests.swift */,
+			);
+			path = PocketCodeTests;
+			sourceTree = "<group>";
+		};
+		25CF0EAA4C500CCDB4639109 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				3AE3EE4FEA8D5D0EB9CAB7C8 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		337B8337E6456035E35EFDEB /* Palette */ = {
+			isa = PBXGroup;
+			children = (
+				74C399BA97187A8E57D8C25A /* CommandPaletteView.swift */,
+			);
+			path = Palette;
+			sourceTree = "<group>";
+		};
+		4F348F0FBE7DF2C82EE01502 /* PocketCode */ = {
+			isa = PBXGroup;
+			children = (
+				5246786F3DB295B0ACAE1DCF /* App */,
+				7512EDE7CBAA201EB2996D2E /* Common */,
+				C15C0B895F7872B217362408 /* Editor */,
+				0A4DEC9B1B8929575133550B /* GitHub */,
+				25CF0EAA4C500CCDB4639109 /* Home */,
+				1FB11D3956FB5978C9E97267 /* Models */,
+				337B8337E6456035E35EFDEB /* Palette */,
+				257BCA704EFA109F857D3BC1 /* Preview */,
+				F755CA5F337ACD2996CC94BF /* Projects */,
+				5A35B74658DDE8B045378BA2 /* Resources */,
+				5BBC9D9C3896E0C7B850F607 /* Services */,
+				14A8CA0C5E20F890A684A07F /* Settings */,
+			);
+			path = PocketCode;
+			sourceTree = "<group>";
+		};
+		5246786F3DB295B0ACAE1DCF /* App */ = {
+			isa = PBXGroup;
+			children = (
+				1B96A5E7C70D09119F849C8B /* AppModel.swift */,
+				E47838E0F906735BEE1FA4EE /* PocketCodeApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5A35B74658DDE8B045378BA2 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9C135FAFB9D3ADBCFC2460B9 /* Assets.xcassets */,
+				8956C2E6397574DD48A496B0 /* JS */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5BBC9D9C3896E0C7B850F607 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				4D858E7AEA00878F7F4D745E /* BackupService.swift */,
+				70AD484E8C4283D33ABADDF6 /* DebugLog.swift */,
+				5F6EDF7CF1EE6A91A10DAE9F /* FileService.swift */,
+				D322DE9C944683D721DF5DBE /* JSRunner.swift */,
+				2C4ED85AF27C9EA2E5833D39 /* JSToolbox.swift */,
+				FFAB47085D09868E5ACC3FC5 /* ProjectStore.swift */,
+				5F6D837A3519CDED334F329F /* SettingsStore.swift */,
+				1A8BDC3EDF06EA95C1E2876F /* TemplateFactory.swift */,
+				C4FD0F0EC0C742055AC3F9F4 /* TextFileCodec.swift */,
+				2A89E63AAB0E39A36DABF162 /* ZipService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		7512EDE7CBAA201EB2996D2E /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				071742A38478938BE294ECB6 /* DesignSystem.swift */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		8956C2E6397574DD48A496B0 /* JS */ = {
+			isa = PBXGroup;
+			children = (
+				7A15F54F623D40062A4C3E4D /* LICENSE-marked.txt */,
+				D9B145BA21E0C36DC99AF665 /* LICENSE-prettier.txt */,
+				7658CD57F7DCE64180962561 /* LICENSE-sucrase.txt */,
+				B4DAE37736F39EF880166765 /* marked.min.js */,
+				2DD35B933F3BD95DFB8726C0 /* prettier-babel.js */,
+				DA46CBD589C3829EED9A9EF8 /* prettier-estree.js */,
+				8825091C6952522FCDE07CDB /* prettier-html.js */,
+				A7B17B0D53C08FD7B87D5F9D /* prettier-markdown.js */,
+				2DAB9FB72B78D42AF563CCDB /* prettier-postcss.js */,
+				E92B2AE481561599D80BA587 /* prettier-standalone.js */,
+				EA534F75949F35887C45050C /* prettier-typescript.js */,
+				C715D37367387E7C0AE999D4 /* prettier-yaml.js */,
+				F5D10F2535CB3F7380AECB99 /* sucrase.bundle.js */,
+			);
+			path = JS;
+			sourceTree = "<group>";
+		};
+		C15C0B895F7872B217362408 /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				F7A29000CFCA209366DC5C9E /* EditorDocument.swift */,
+				A271BFE3F610D38E22347474 /* EditorModel.swift */,
+				F82AC8110F6AC4578C4FCC2B /* EditorScreen.swift */,
+				24099975AC798A47F800C2AC /* EditorThemes.swift */,
+				C6462053795A45052F9935A0 /* KeyboardToolbar.swift */,
+				CF1468B3E2819B29F05E93F9 /* LanguageSupport.swift */,
+				C285145D60140085F2C499DD /* TextEditing.swift */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
+		CCCB10B00AE66D80A44185F1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				62270738A536E9ABD36747BF /* PocketCode.app */,
+				BEF36AEAF937EBE27049973E /* PocketCodeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D891B1D1AA19478F7CB5EA6F = {
+			isa = PBXGroup;
+			children = (
+				4F348F0FBE7DF2C82EE01502 /* PocketCode */,
+				25BB47FBCD53D0DF403567DC /* PocketCodeTests */,
+				CCCB10B00AE66D80A44185F1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F755CA5F337ACD2996CC94BF /* Projects */ = {
+			isa = PBXGroup;
+			children = (
+				572D3596EDCCF29F01397959 /* FileExplorerView.swift */,
+				82319BEDFB6CBA546919036F /* ProjectsView.swift */,
+			);
+			path = Projects;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2319DF1487FB856CDE54E057 /* PocketCode */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF9A5F534748CB2319B1AE69 /* Build configuration list for PBXNativeTarget "PocketCode" */;
+			buildPhases = (
+				FE0F60E800C35EAB7A6B78EE /* Sources */,
+				D389D5EA7ED409D7EAE42E1D /* Resources */,
+				234F021366075481539E84DF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PocketCode;
+			packageProductDependencies = (
+				D09CFD6FAC8FF17844259C81 /* Runestone */,
+				250D8E4631D3E7D00CEDD954 /* ZIPFoundation */,
+				ED9F9E39F4EA756F83125669 /* TreeSitterBashRunestone */,
+				51B364A191483F54BB61B256 /* TreeSitterCRunestone */,
+				8DA510828310DCECF976A567 /* TreeSitterCPPRunestone */,
+				18DFBE3718EED39D08657977 /* TreeSitterCSharpRunestone */,
+				FF1AA2338C07BDAD15C17013 /* TreeSitterCSSRunestone */,
+				7A5257CD1845D3669F6DD764 /* TreeSitterHTMLRunestone */,
+				550C859E14EFF5507F5511DF /* TreeSitterJavaRunestone */,
+				E6D7966FD01E7F754899B2FF /* TreeSitterJavaScriptRunestone */,
+				BCBEEB02D7716967C8EF04BF /* TreeSitterJSONRunestone */,
+				B6E0523E47049614170F23B4 /* TreeSitterMarkdownRunestone */,
+				A368E463D65D38C6CE715A3D /* TreeSitterMarkdownInlineRunestone */,
+				23818CDACEC1182A4FBA90CD /* TreeSitterPHPRunestone */,
+				1DF8BA92D148F1B78C294444 /* TreeSitterPythonRunestone */,
+				C5D6D9D1D067608CE29EAD2F /* TreeSitterSCSSRunestone */,
+				2B1736E56B2EE74BC8E28557 /* TreeSitterSQLRunestone */,
+				C596376B087064EC8D9C08A6 /* TreeSitterSwiftRunestone */,
+				F4C639AE97311A925F9C9854 /* TreeSitterTSXRunestone */,
+				179F90AA7E4D3236F1B920DE /* TreeSitterTypeScriptRunestone */,
+				984E70C539B87B34CF37AD0F /* TreeSitterXMLRunestone */,
+				F48AF870890CF16744D9B302 /* TreeSitterYAMLRunestone */,
+			);
+			productName = PocketCode;
+			productReference = 62270738A536E9ABD36747BF /* PocketCode.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AC63DE89FF221ED7E4F84D2B /* PocketCodeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BFEEA763111F0D4D23485619 /* Build configuration list for PBXNativeTarget "PocketCodeTests" */;
+			buildPhases = (
+				C8507DF3FAB2CCC0BEC539C9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				72AA52F9C0BBD36CC7D2F6F3 /* PBXTargetDependency */,
+			);
+			name = PocketCodeTests;
+			packageProductDependencies = (
+			);
+			productName = PocketCodeTests;
+			productReference = BEF36AEAF937EBE27049973E /* PocketCodeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		72B8AA645EA276235E629BF8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					2319DF1487FB856CDE54E057 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					AC63DE89FF221ED7E4F84D2B = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 4A6B7695CFD3C6F89FA2FA5D /* Build configuration list for PBXProject "PocketCode" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D891B1D1AA19478F7CB5EA6F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1D05E7649C62AF23FE6846ED /* XCRemoteSwiftPackageReference "Runestone" */,
+				8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */,
+				C16B78FD0B0B2CD9A8D9C14B /* XCRemoteSwiftPackageReference "ZIPFoundation" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CCCB10B00AE66D80A44185F1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2319DF1487FB856CDE54E057 /* PocketCode */,
+				AC63DE89FF221ED7E4F84D2B /* PocketCodeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D389D5EA7ED409D7EAE42E1D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C78082812EF0D1CDBF10306 /* Assets.xcassets in Resources */,
+				5877700FDCF4C2E6AC5CB2A9 /* LICENSE-marked.txt in Resources */,
+				D39AAD60BFB937D45B90A4EC /* LICENSE-prettier.txt in Resources */,
+				AF6651332305931B073E467F /* LICENSE-sucrase.txt in Resources */,
+				119BBDE22A07139856BEA848 /* marked.min.js in Resources */,
+				85410A0E4381A6F5B04F4D93 /* prettier-babel.js in Resources */,
+				7FD2BEDFB1F9673FFF292EFF /* prettier-estree.js in Resources */,
+				B6C19DCF93522D26475C19CE /* prettier-html.js in Resources */,
+				13EB282917D76CDFC61C1563 /* prettier-markdown.js in Resources */,
+				4A6F40C5BA0D7FB8113A9E9D /* prettier-postcss.js in Resources */,
+				7FBC2E0695E3CAF499728BC7 /* prettier-standalone.js in Resources */,
+				1D0487086ED9CDA21E87DBB7 /* prettier-typescript.js in Resources */,
+				ED157D7FD93A73B08AF9A7C8 /* prettier-yaml.js in Resources */,
+				9F88C1B2D3436698F322BC9C /* sucrase.bundle.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C8507DF3FAB2CCC0BEC539C9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D28F1BFDE8982A9EE1B3A4D /* FileAndCodecTests.swift in Sources */,
+				8CF6908670635EEF98D5FAF4 /* LanguageAndEditingTests.swift in Sources */,
+				FB80757FCC4FE6A23FC1EA9A /* PreviewTests.swift in Sources */,
+				FB776E964DCDBDC4F20496C2 /* ProjectStoreTests.swift in Sources */,
+				206730B9E131764CFF1ECE01 /* TestSupport.swift in Sources */,
+				84CD8B72EE33F12AD6BB56F0 /* ToolingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE0F60E800C35EAB7A6B78EE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				302D6E0C5E45DA421F92A369 /* AppModel.swift in Sources */,
+				8893D5E746DA63A486279793 /* AppSettings.swift in Sources */,
+				38A8B56A9E0FDBEFA6461A4C /* BackupService.swift in Sources */,
+				724DE716E9E2C583840B4850 /* CommandPaletteView.swift in Sources */,
+				9104EA011C5EECE26929CE93 /* ConsoleStore.swift in Sources */,
+				DE7871F07B1CE0460DDA38B9 /* ConsoleView.swift in Sources */,
+				E0FE3AF316A491FE3849C892 /* DebugLog.swift in Sources */,
+				BC3B2A65C4E6E6F78CB3292E /* DesignSystem.swift in Sources */,
+				FA9426C83E191A8791B5475B /* EditorDocument.swift in Sources */,
+				174CCF8EA04E07D22E2EF17D /* EditorModel.swift in Sources */,
+				B72E0B9D974E8B328217FB31 /* EditorScreen.swift in Sources */,
+				182D0D6961E402B4B7B6CBCA /* EditorThemes.swift in Sources */,
+				A07C55A722E231BFB95FC05D /* FileExplorerView.swift in Sources */,
+				0A9E7BC1EA77B4293B4E2FCC /* FileService.swift in Sources */,
+				4E85F0C45F659B6AE8535A0E /* GitHubClient.swift in Sources */,
+				B8121944277B99E38F206E7A /* GitHubModel.swift in Sources */,
+				E4D1D2A6BDFF784440509D70 /* GitHubViews.swift in Sources */,
+				7F0A27C0F3ABFBE4E346FDFF /* HomeView.swift in Sources */,
+				EE206ACCE2BA21FBFF100726 /* JSRunner.swift in Sources */,
+				2721C8952217C9B28524AD24 /* JSToolbox.swift in Sources */,
+				B9CC6B7FCD21F3680CCFBE67 /* KeyboardToolbar.swift in Sources */,
+				512DD85ACDA590B4FB40C02E /* Keychain.swift in Sources */,
+				CD735A90DE9A73D2DCBFC460 /* Language.swift in Sources */,
+				7C59CCAAEDF543901947AF5C /* LanguageSupport.swift in Sources */,
+				E69B626458F37783C1A7D8C5 /* PocketCodeApp.swift in Sources */,
+				F7C7DC4DEB8AD9525E726F2C /* PreviewController.swift in Sources */,
+				7CCF52B53A76D4CA938555DF /* PreviewScreen.swift in Sources */,
+				8970E29EB5E08E44C77C25AD /* PreviewScripts.swift in Sources */,
+				93AABCDC4C374891598424CC /* PreviewServer.swift in Sources */,
+				B76A67DD1B7CA41CBC73F083 /* Project.swift in Sources */,
+				9C339A8DC9006A944EC1A6A0 /* ProjectStore.swift in Sources */,
+				CDF5890261284C3FE7F284BB /* ProjectsView.swift in Sources */,
+				15890648944C947048C1C678 /* SettingsStore.swift in Sources */,
+				D90C6F0E7CF8F45DF38FFDDC /* SettingsView.swift in Sources */,
+				E0A4724CD152C2FCEB9EF591 /* TemplateFactory.swift in Sources */,
+				4B2E24CC8A554480B3D8138E /* TextEditing.swift in Sources */,
+				F9B7C1F6E0650625676BC653 /* TextFileCodec.swift in Sources */,
+				CEC9AF77E266C6BCF0B32E89 /* ZipService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		72AA52F9C0BBD36CC7D2F6F3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2319DF1487FB856CDE54E057 /* PocketCode */;
+			targetProxy = 2B0F9B95D21C82CD4482162B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		292279FD8B44FB3358CB883E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		65636960BFE0D256FA96039F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.enrixo.pocketcode.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketCode.app/PocketCode";
+			};
+			name = Debug;
+		};
+		7C56218A66AFBD732DE34723 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = PocketCode/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.enrixo.pocketcode;
+				PRODUCT_NAME = PocketCode;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		8910FFB2C050B198D8778C66 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.enrixo.pocketcode.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketCode.app/PocketCode";
+			};
+			name = Release;
+		};
+		D79BAE07CDAA5C0061349493 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		E1E03115E7CB67A1B32DC4B0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = PocketCode/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.enrixo.pocketcode;
+				PRODUCT_NAME = PocketCode;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4A6B7695CFD3C6F89FA2FA5D /* Build configuration list for PBXProject "PocketCode" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				292279FD8B44FB3358CB883E /* Debug */,
+				D79BAE07CDAA5C0061349493 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BFEEA763111F0D4D23485619 /* Build configuration list for PBXNativeTarget "PocketCodeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				65636960BFE0D256FA96039F /* Debug */,
+				8910FFB2C050B198D8778C66 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FF9A5F534748CB2319B1AE69 /* Build configuration list for PBXNativeTarget "PocketCode" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7C56218A66AFBD732DE34723 /* Debug */,
+				E1E03115E7CB67A1B32DC4B0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1D05E7649C62AF23FE6846ED /* XCRemoteSwiftPackageReference "Runestone" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/simonbs/Runestone";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+		8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/simonbs/TreeSitterLanguages";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+		C16B78FD0B0B2CD9A8D9C14B /* XCRemoteSwiftPackageReference "ZIPFoundation" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/weichsel/ZIPFoundation";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.9.19;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		179F90AA7E4D3236F1B920DE /* TreeSitterTypeScriptRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterTypeScriptRunestone;
+		};
+		18DFBE3718EED39D08657977 /* TreeSitterCSharpRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterCSharpRunestone;
+		};
+		1DF8BA92D148F1B78C294444 /* TreeSitterPythonRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterPythonRunestone;
+		};
+		23818CDACEC1182A4FBA90CD /* TreeSitterPHPRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterPHPRunestone;
+		};
+		250D8E4631D3E7D00CEDD954 /* ZIPFoundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C16B78FD0B0B2CD9A8D9C14B /* XCRemoteSwiftPackageReference "ZIPFoundation" */;
+			productName = ZIPFoundation;
+		};
+		2B1736E56B2EE74BC8E28557 /* TreeSitterSQLRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterSQLRunestone;
+		};
+		51B364A191483F54BB61B256 /* TreeSitterCRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterCRunestone;
+		};
+		550C859E14EFF5507F5511DF /* TreeSitterJavaRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterJavaRunestone;
+		};
+		7A5257CD1845D3669F6DD764 /* TreeSitterHTMLRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterHTMLRunestone;
+		};
+		8DA510828310DCECF976A567 /* TreeSitterCPPRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterCPPRunestone;
+		};
+		984E70C539B87B34CF37AD0F /* TreeSitterXMLRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterXMLRunestone;
+		};
+		A368E463D65D38C6CE715A3D /* TreeSitterMarkdownInlineRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterMarkdownInlineRunestone;
+		};
+		B6E0523E47049614170F23B4 /* TreeSitterMarkdownRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterMarkdownRunestone;
+		};
+		BCBEEB02D7716967C8EF04BF /* TreeSitterJSONRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterJSONRunestone;
+		};
+		C596376B087064EC8D9C08A6 /* TreeSitterSwiftRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterSwiftRunestone;
+		};
+		C5D6D9D1D067608CE29EAD2F /* TreeSitterSCSSRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterSCSSRunestone;
+		};
+		D09CFD6FAC8FF17844259C81 /* Runestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1D05E7649C62AF23FE6846ED /* XCRemoteSwiftPackageReference "Runestone" */;
+			productName = Runestone;
+		};
+		E6D7966FD01E7F754899B2FF /* TreeSitterJavaScriptRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterJavaScriptRunestone;
+		};
+		ED9F9E39F4EA756F83125669 /* TreeSitterBashRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterBashRunestone;
+		};
+		F48AF870890CF16744D9B302 /* TreeSitterYAMLRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterYAMLRunestone;
+		};
+		F4C639AE97311A925F9C9854 /* TreeSitterTSXRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterTSXRunestone;
+		};
+		FF1AA2338C07BDAD15C17013 /* TreeSitterCSSRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B44B72D634B9A00B8321B24 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterCSSRunestone;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 72B8AA645EA276235E629BF8 /* Project object */;
+}
