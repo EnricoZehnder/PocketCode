@@ -80,16 +80,11 @@ In Xcode, choose *Product â€º Archive*, then in the Organizer *Distribute App â€
 3. packages `PocketCode.ipa` and uploads it as the **PocketCode-ipa** workflow artifact,
 4. runs the full test suite on an iPhone 16 Pro simulator.
 
-**Publishing a release:** push a version tag and the workflow attaches the IPA to a new GitHub
-Release, using that version's notes from `CHANGELOG.md`:
-
-```bash
-git tag v1.1.0
-git push origin v1.1.0
-```
-
-Add a `## [1.1.0]` section to `CHANGELOG.md` before tagging. The tag sets the app's version
-number, and the workflow run number becomes the build number.
+**Publishing a release:** bump `MARKETING_VERSION` in `project.yml`, add a matching
+`## [x.y.z]` section to `CHANGELOG.md`, and push a commit to `main` whose message contains
+`[release]` (or push a `vX.Y.Z` tag). The workflow builds and tests the app, creates the
+`vX.Y.Z` tag and GitHub Release, and attaches `PocketCode-X.Y.Z.ipa` with the changelog notes.
+The workflow run number becomes the build number.
 
 ## 5. Install with SideStore
 
