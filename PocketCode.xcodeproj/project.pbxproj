@@ -54,6 +54,7 @@
 		984DE125EA7926E8B7E68F3B /* TreeSitterJavaScriptRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = E6D7966FD01E7F754899B2FF /* TreeSitterJavaScriptRunestone */; };
 		99984E0402E16DFD81FEFF7F /* TreeSitterCRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 51B364A191483F54BB61B256 /* TreeSitterCRunestone */; };
 		9C339A8DC9006A944EC1A6A0 /* ProjectStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFAB47085D09868E5ACC3FC5 /* ProjectStore.swift */; };
+		9E8EB31DB0067FDB79D0B131 /* DemoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 966345CFEF91A97F3D28A39B /* DemoMode.swift */; };
 		9F88C1B2D3436698F322BC9C /* sucrase.bundle.js in Resources */ = {isa = PBXBuildFile; fileRef = F5D10F2535CB3F7380AECB99 /* sucrase.bundle.js */; };
 		A07C55A722E231BFB95FC05D /* FileExplorerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572D3596EDCCF29F01397959 /* FileExplorerView.swift */; };
 		A42EB8146F8C3D419B9F76D5 /* TreeSitterSwiftRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = C596376B087064EC8D9C08A6 /* TreeSitterSwiftRunestone */; };
@@ -130,6 +131,7 @@
 		82319BEDFB6CBA546919036F /* ProjectsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectsView.swift; sourceTree = "<group>"; };
 		8825091C6952522FCDE07CDB /* prettier-html.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "prettier-html.js"; sourceTree = "<group>"; };
 		890721DF28DC579F2AEACA2A /* ConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleView.swift; sourceTree = "<group>"; };
+		966345CFEF91A97F3D28A39B /* DemoMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoMode.swift; sourceTree = "<group>"; };
 		9C135FAFB9D3ADBCFC2460B9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1F39B4549A5EF417FE1FC21 /* ToolingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolingTests.swift; sourceTree = "<group>"; };
 		A271BFE3F610D38E22347474 /* EditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorModel.swift; sourceTree = "<group>"; };
@@ -289,6 +291,7 @@
 			isa = PBXGroup;
 			children = (
 				1B96A5E7C70D09119F849C8B /* AppModel.swift */,
+				966345CFEF91A97F3D28A39B /* DemoMode.swift */,
 				E47838E0F906735BEE1FA4EE /* PocketCodeApp.swift */,
 			);
 			path = App;
@@ -543,6 +546,7 @@
 				9104EA011C5EECE26929CE93 /* ConsoleStore.swift in Sources */,
 				DE7871F07B1CE0460DDA38B9 /* ConsoleView.swift in Sources */,
 				E0FE3AF316A491FE3849C892 /* DebugLog.swift in Sources */,
+				9E8EB31DB0067FDB79D0B131 /* DemoMode.swift in Sources */,
 				BC3B2A65C4E6E6F78CB3292E /* DesignSystem.swift in Sources */,
 				FA9426C83E191A8791B5475B /* EditorDocument.swift in Sources */,
 				174CCF8EA04E07D22E2EF17D /* EditorModel.swift in Sources */,
