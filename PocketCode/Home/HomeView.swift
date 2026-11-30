@@ -14,8 +14,8 @@ struct HomeView: View {
                     if let project = app.currentProject { continueCard(project) }
                     let pinned = app.projects.projects.filter { $0.isPinned && !$0.isArchived }
                     if !pinned.isEmpty { projectSection("Pinned", pinned) }
-                    let recent = app.projects.recentProjects(limit: app.settings.recentProjectLimit)
-                    if recent.isEmpty && app.projects.projects.isEmpty {
+                    let recent = app.projects.recentProjects(limit: app.settings.recentProjectLimit).filter { !$0.isPinned }
+                    if app.projects.projects.isEmpty {
                         EmptyStateView(symbol: "sparkles", title: "Start Coding",
                                        message: "Create a project from a template, import a ZIP, or bring in a GitHub repository.",
                                        actionTitle: "New Project") { showNewProject = true }

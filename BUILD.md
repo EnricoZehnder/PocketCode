@@ -73,15 +73,23 @@ In Xcode, choose *Product › Archive*, then in the Organizer *Distribute App �
 
 ### c) GitHub Actions (automatic)
 
-`.github/workflows/ios.yml` runs on every push. It:
+`.github/workflows/ios.yml` runs on every push and pull request. It:
 
-1. generates the project with XcodeGen and resolves the packages,
+1. generates the project with XcodeGen and resolves the Swift packages,
 2. builds a Release binary for `generic/platform=iOS` without code signing,
-3. packages `PocketCode.ipa` and uploads it as the **PocketCode-unsigned-ipa** artifact,
+3. packages `PocketCode.ipa` and uploads it as the **PocketCode-ipa** workflow artifact,
 4. runs the full test suite on an iPhone 16 Pro simulator.
 
-To get the IPA, open the run on GitHub (*Actions › iOS Build*) and download the artifact. The ZIP
-you download contains `PocketCode.ipa`.
+**Publishing a release:** push a version tag and the workflow attaches the IPA to a new GitHub
+Release, using that version's notes from `CHANGELOG.md`:
+
+```bash
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+Add a `## [1.1.0]` section to `CHANGELOG.md` before tagging. The tag sets the app's version
+number, and the workflow run number becomes the build number.
 
 ## 5. Install with SideStore
 

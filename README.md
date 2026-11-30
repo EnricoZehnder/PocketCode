@@ -1,113 +1,165 @@
-# PocketCode
+<p align="center">
+  <img src="docs/banner.png" alt="PocketCode – a real code editor for iPhone" width="100%">
+</p>
 
-**A native code editor for iPhone with live website preview, developer console, project manager and GitHub sync.**
+<p align="center">
+  <a href="https://github.com/EnricoZehnder/PocketCode/releases/latest"><img src="https://img.shields.io/github/v/release/EnricoZehnder/PocketCode?style=flat-square&color=4f7cff&label=release" alt="Latest release"></a>
+  <a href="https://github.com/EnricoZehnder/PocketCode/actions/workflows/ios.yml"><img src="https://img.shields.io/github/actions/workflow/status/EnricoZehnder/PocketCode/ios.yml?branch=main&style=flat-square&label=build" alt="Build status"></a>
+  <img src="https://img.shields.io/badge/iOS-17%2B-000000?style=flat-square&logo=apple" alt="iOS 17+">
+  <img src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 6">
+  <img src="https://img.shields.io/badge/SwiftUI-native-0A84FF?style=flat-square" alt="SwiftUI">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/EnricoZehnder/PocketCode?style=flat-square&color=8b7cff" alt="MIT License"></a>
+</p>
 
-PocketCode is written in Swift 6 with SwiftUI and UIKit. It is not a web app inside a web view: the
-editor is [Runestone](https://github.com/simonbs/Runestone) (UIKit, Tree-sitter), and WebKit is only
-used to render *your* project in the preview.
+<p align="center">
+  <b>Write HTML, CSS and JavaScript on your iPhone, tap the 👁 eye, and see your website come alive.</b><br>
+  Syntax highlighting for 17 languages · live preview · developer console · Prettier · GitHub sync
+</p>
 
-<p align="center"><img src="PocketCode/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png" width="160" alt="PocketCode icon"></p>
+<p align="center">
+  <a href="https://github.com/EnricoZehnder/PocketCode/releases/latest"><b>⬇️ Download the latest IPA</b></a> ·
+  <a href="#-installation">Install guide</a> ·
+  <a href="#-features">Features</a> ·
+  <a href="BUILD.md">Build from source</a>
+</p>
 
-## Features
+<br>
 
-### Code editor
-- Tree-sitter syntax highlighting for **HTML, CSS/SCSS, JavaScript/JSX, TypeScript/TSX, JSON, Markdown, Python, Swift, C, C++, C#, Java, PHP, SQL, XML, YAML and Shell**
-- Line numbers, current-line highlight, matching-bracket highlight, **code folding**, page guide, invisible characters
-- Smart auto-indent (braces, Python/YAML colons, HTML tags), outdent on closing brace, auto-closing brackets and quotes
-- Multiple tabs, each with its own undo history; unsaved-change dots; auto save with a configurable delay
-- Find, find & replace (case, whole word, regex with `$1` groups), go to line, toggle comment
-- Word wrap, font family and size, line height, tab width, spaces or tabs
-- Autocomplete from language keywords and identifiers in the file
-- Encoding detection (UTF-8/16 with BOM, Latin-1, Windows-1252, …), reopen or save with another encoding, line-ending detection
-- Live syntax-error indicators for JavaScript (JavaScriptCore), TypeScript (Sucrase parser) and JSON
-- Customisable developer key row above the keyboard (Tab, `{ } ( ) [ ] < > ; : / " ' =`, arrow keys with auto-repeat)
-- Hardware keyboard shortcuts (⌘S, ⌘F, ⌘G, ⌘L, ⌘P, ⇧⌘P, ⌘R, ⇧⌘F, ⌘/, ⌘W, …)
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/editor.png" width="200" alt="Code editor"><br><sub><b>Code editor</b></sub></td>
+    <td align="center"><img src="docs/screenshots/preview.png" width="200" alt="Live preview"><br><sub><b>Live preview</b></sub></td>
+    <td align="center"><img src="docs/screenshots/split.png" width="200" alt="Split view"><br><sub><b>Split view</b></sub></td>
+    <td align="center"><img src="docs/screenshots/console.png" width="200" alt="Console"><br><sub><b>Run JS & console</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.png" width="200" alt="Home"><br><sub><b>Home</b></sub></td>
+    <td align="center"><img src="docs/screenshots/projects.png" width="200" alt="Projects"><br><sub><b>Projects</b></sub></td>
+    <td align="center"><img src="docs/screenshots/palette.png" width="200" alt="Command palette"><br><sub><b>Command palette</b></sub></td>
+    <td align="center"><img src="docs/screenshots/settings.png" width="200" alt="Settings"><br><sub><b>Settings</b></sub></td>
+  </tr>
+</table>
 
-### Live preview: the eye button 👁
-- Tap the **eye** in the editor toolbar. PocketCode saves your edits, finds the project's entry point (`index.html`, `public/index.html`, a configured entry, …) and renders it in WebKit.
-- Files load through a private `pocketcode://` URL scheme handler, so `<link href="style.css">`, `<script src="js/app.js">`, `<img src="assets/logo.png">`, fonts and ES modules all resolve relative to the project. No network server is started, and path traversal outside the project is refused.
-- TypeScript files (`<script type="module" src="main.ts">`) are type-stripped on the fly with Sucrase.
-- Markdown renders as HTML (marked), JSON gets a collapsible viewer, and SVG/XML display directly.
-- Fullscreen preview tab or **split view** (below the editor in portrait, beside it in landscape)
-- Viewports: fit, iPhone, iPhone Max, tablets, laptop, desktop (desktop content mode), custom size, portrait/landscape, zoom
-- Live reload when files are saved, debounced. CSS-only changes are hot-swapped without a reload, and scroll position is kept.
-- Back/forward, refresh, auto-refresh toggle, screenshot, entry-file picker, clear website data, error overlay
+## ✨ Why PocketCode?
 
-### Developer console and inspector
-- Captures `console.log/info/warn/error/debug/table/assert`, uncaught errors with stack traces, unhandled promise rejections and broken resource links
-- Timestamps, level filter, search, copy, share, clear
-- **Element inspector**: tap any element to see its CSS path, box, classes, `outerHTML` and computed styles. This is a lightweight inspector, not the full Safari Web Inspector (the preview is marked `isInspectable`, so you can attach Safari on a Mac for that).
+Most "code editors" for iPhone are a text box with colours. PocketCode is a **native** developer tool built with SwiftUI and UIKit. It has a Tree-sitter–powered editor, a real WebKit preview of your project, a console, an element inspector, a formatter, and GitHub sync. Everything runs locally on your phone. No account, no server, no tracking.
 
-### Running code on device
-| Language | Support |
+## 🚀 Features
+
+### 👁 Live preview, one tap away
+- Tap the **eye** and PocketCode saves your work, finds your `index.html`, and renders the real site.
+- Project-relative files just work: `style.css`, `js/app.js`, `assets/logo.png`, fonts and ES modules.
+- **TypeScript** is compiled on the fly, **Markdown** renders as a formatted page, and **JSON** opens in a collapsible viewer.
+- Fullscreen or **split view**, plus phone, tablet, laptop, desktop and custom viewports, portrait or landscape.
+- **Live reload** on save. CSS changes are hot-swapped without reloading the page.
+- Back/forward, screenshots, zoom, error overlay, and a choice of entry file.
+
+### ⌨️ A real code editor
+- Syntax highlighting for **HTML, CSS/SCSS, JavaScript/JSX, TypeScript/TSX, JSON, Markdown, Python, Swift, C, C++, C#, Java, PHP, SQL, XML, YAML and Shell**
+- Line numbers, code folding, current-line highlight, bracket matching, page guide and invisible characters
+- Smart auto-indent, auto-closing brackets and quotes, autocomplete
+- Tabs with their own undo history, unsaved-change dots and auto save
+- Find & replace with regex, go to line, toggle comment
+- Live syntax errors for JavaScript, TypeScript and JSON
+- Encoding detection (UTF-8, UTF-16, Latin-1, Windows-1252, …)
+- A customisable **developer key row** above the keyboard: `⇥ { } ( ) [ ] < > ; : / " ' =` and arrow keys
+- Hardware keyboard shortcuts: ⌘S, ⌘F, ⌘P, ⇧⌘P, ⌘R, ⌘/, …
+
+### 🧰 Developer tools
+- **Console** for `console.log`, warnings, errors with stack traces, unhandled promise rejections and broken links, with filtering and search
+- **Element inspector**: tap any element to see its HTML, box size and computed CSS
+- **Run JavaScript & TypeScript** directly on the device with JavaScriptCore
+- **Prettier** formatting for HTML, CSS, JS, TS, JSON, Markdown and YAML, including format-on-save
+- **Command palette** to run commands, open files, switch projects, and search across all files
+
+### 📁 Projects & files
+- 10 templates: Website, Portfolio, Landing Page, JS Playground, TypeScript Starter, Markdown Notes, JSON, Python, Blank and Custom
+- Pin, archive, duplicate, rename, search and sort projects
+- A VS Code–style explorer with nested folders, drag & drop, copy/cut/paste and file info
+- ZIP import/export, linked folders from iCloud Drive, and automatic backups
+- Your projects live in **Files › On My iPhone › PocketCode**
+
+### 🐙 GitHub
+- Sign in with a personal access token, stored securely in the iOS Keychain
+- Import a repository, see what changed with line diffs, **commit & push**, and **pull** updates
+
+### 🎨 Make it yours
+7 editor themes · 8 accent colours · light, dark or OLED black · font, size and line height · tab width · interface density · Face ID lock · settings export and import
+
+## 🧪 What runs on iPhone?
+
+| Language | In PocketCode |
 |---|---|
-| HTML, CSS, SVG | Live preview |
-| JavaScript | Live preview **and** ▶︎ Run with JavaScriptCore (console, timers) |
-| TypeScript | Preview and Run, after type stripping (no type checking) |
-| Markdown, JSON | Rendered preview |
-| Python, Swift, C, C++, C#, Java, PHP, SQL, XML, YAML, Shell | **Editing only.** iOS doesn't allow shipping these toolchains |
+| HTML · CSS · SVG | ✅ Live preview |
+| JavaScript | ✅ Live preview **and** ▶︎ run on device |
+| TypeScript | ✅ Preview and run (types stripped, not checked) |
+| Markdown · JSON | ✅ Rendered preview |
+| Python · Swift · C · C++ · C# · Java · PHP · SQL · XML · YAML · Shell | ✏️ Full editing with syntax highlighting. iOS doesn't allow running these compilers on device. |
 
-### Projects and files
-- Templates with real, linked files: Blank, HTML/CSS/JS Website, Portfolio, Landing Page, JavaScript Playground, TypeScript Starter, Markdown Notes, JSON, Python Scripts, Custom (copy any project)
-- Create, rename, duplicate, delete, archive, pin, search, sort, recent projects
-- Import ZIP, import a folder (copy), or **link an external folder** (security-scoped bookmark, e.g. iCloud Drive). Export a project as ZIP.
-- VS Code-style explorer: nested folders, new file or folder, rename, delete, duplicate, copy/cut/paste, drag & drop to move, search, sort, import files, ZIP import/export, file info, "set as preview entry"
-- Projects live in *Files › On My iPhone › PocketCode › Projects* (or in private app storage, your choice)
-- Automatic ZIP backups with restore
+## 📲 Installation
 
-### Command palette
-⇧⌘P or the ⌘ button opens the palette. Type to run commands, open files, switch projects (`@`), search text in all files (`#`), change themes, format, preview and more. Recently used commands are remembered.
+PocketCode isn't on the App Store. Install it with **SideStore** or **AltStore** using your own free Apple ID.
 
-### Formatting
-Uses the real **Prettier 3** (bundled, running in JavaScriptCore) for HTML, CSS/SCSS/Less, JavaScript, TypeScript, JSON, Markdown and YAML: format the document, format a selection, or format on save. Other languages get *Normalize Indentation* only. PocketCode doesn't pretend to format them.
+1. Download **`PocketCode-x.y.z.ipa`** from the [latest release](https://github.com/EnricoZehnder/PocketCode/releases/latest) on your iPhone. It's saved to *Files › Downloads*.
+2. Open **SideStore** (or AltStore), go to **My Apps**, tap **+**, and pick the IPA.
+3. If iOS says *Untrusted Developer*, go to *Settings › General › VPN & Device Management* and trust your Apple ID.
+4. With a free Apple ID, open SideStore once a week and tap **Refresh** to keep the app working.
 
-### GitHub (REST API sync)
-- Sign in with a personal access token, or with OAuth device flow using your own OAuth App client ID. Tokens are stored in the Keychain on this device only; nothing is hard-coded.
-- Browse repositories, import a branch as a project, view changed files and line diffs, **commit & push** (Git Data API), **pull** (local edits are kept, and conflicting remote versions are saved as `.remote`)
-- This is a scoped GitHub sync, not a full git client: there is no local history, branching or merging.
+Don't have SideStore yet? Follow the official guide at [sidestore.io](https://sidestore.io).
 
-### Settings
-Appearance (dark/light/system, OLED black, accent colour, 7 editor themes, density, corner radius, reduce animations) · Editor · Preview · Keyboard (reorder or add toolbar keys) · Files & Projects (storage location, backups, encodings, export options) · Privacy (Face ID/passcode lock, clear recents, caches and temp files) · Advanced (diagnostics, debug log, console options, export/import/reset settings, version). Every setting is wired to real behaviour and persists across launches.
+**Requirements:** iPhone with iOS 17 or later. Designed for iPhone 16 Pro, and works on every iPhone that runs iOS 17.
 
-## Architecture
+## 🛠 Build from source
+
+```bash
+git clone https://github.com/EnricoZehnder/PocketCode.git
+cd PocketCode
+open PocketCode.xcodeproj
+```
+
+Select your team under *Signing & Capabilities* and press **⌘R**. [BUILD.md](BUILD.md) covers signing, exporting an IPA, and the GitHub Actions pipeline. Every tagged release is built, tested and published automatically.
+
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 PocketCode/
-├── App/         PocketCodeApp (entry, tab bar, lock screen), AppModel (shared state)
-├── Models/      AppSettings, CodeLanguage, ProjectMeta/templates
-├── Services/    ProjectStore, FileService, TextFileCodec, ZipService, BackupService,
-│                TemplateFactory, JSToolbox (Prettier/Sucrase/syntax check), JSRunner, DebugLog
-├── Editor/      EditorModel (tabs, save, format, find), EditorDocument (Runestone TextView owner),
-│                LanguageSupport, EditorThemes, KeyboardToolbar, TextEditing (pure logic), EditorScreen
-├── Preview/     PreviewController (WKWebView, live reload), PreviewServer (scheme handler, router,
-│                entry resolver), PreviewScripts (console/inspector bridge), PreviewScreen, ConsoleView
-├── Projects/    ProjectsView, NewProjectSheet, FileExplorerView
-├── Palette/     CommandPaletteView
-├── GitHub/      GitHubClient (REST), GitHubModel (sync), Keychain, GitHubViews
-├── Settings/    SettingsView and sub-pages
-└── Resources/   Assets (icon, launch logo), JS (Prettier, Sucrase, marked)
-PocketCodeTests/ unit tests + WebKit preview integration test
+├── App/         App entry, tab bar, lock screen, shared state
+├── Editor/      Editor screen, tabs, find & replace, themes, keyboard toolbar
+├── Preview/     WebKit preview, pocketcode:// file server, console, inspector
+├── Projects/    Project list, templates, file explorer
+├── Services/    File I/O, encodings, ZIP, backups, Prettier & JS runtime
+├── GitHub/      REST client, sync, diff, Keychain
+├── Palette/     Command palette
+├── Settings/    All settings screens
+└── Resources/   App icon, bundled Prettier, Sucrase and marked
+PocketCodeTests/ Unit tests + an end-to-end WebKit preview test
 ```
+</details>
 
-Performance notes:
-- Each tab owns its `TextView`. Switching tabs swaps views, and typing never rebuilds SwiftUI hierarchies.
-- Files are parsed into Tree-sitter state off the main thread. All disk I/O runs in detached tasks.
-- Bracket matching scans a ±20k-character window, and autocomplete and syntax checks are debounced.
-- On memory warnings, inactive tabs are saved and unloaded.
+## 🔒 Privacy
 
-## Building and installing
+PocketCode collects **no data**. There's no analytics, tracking or account. Your projects stay on your iPhone. The preview loads files through a private in-app URL scheme, so no local web server or open port is involved. The only network traffic is what you start yourself: GitHub sync, or web resources a previewed page loads.
 
-See **[BUILD.md](BUILD.md)** for opening the project in Xcode, signing, exporting an IPA and
-installing with SideStore or AltStore. Every push builds an unsigned IPA on GitHub Actions.
+## ⚠️ Known limitations
 
-## Known limitations
+- Autocomplete is keyword- and identifier-based. There are no language servers.
+- GitHub sync uses the GitHub API. It isn't a full git client, so there's no local history or branches.
+- "Open in Safari" only works for web pages, because local project files stay inside the app.
 
-- No language servers: autocomplete is keyword- and identifier-based, not semantic.
-- No minimap (impractical at phone width).
-- The preview's "Open in Safari" and "Copy URL" only apply when the preview has navigated to an http(s) page. Local project files are served inside the app and aren't reachable from Safari.
-- Video seeking via HTTP range requests isn't implemented in the scheme handler. Media files load whole.
-- GitHub sync works through the REST API, so very large repositories (tree truncated by GitHub) aren't supported.
+## 🤝 Contributing
 
-## License
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
 
-PocketCode source: MIT. Bundled third-party code keeps its own licenses (see `PocketCode/Resources/JS/LICENSE-*` and the Swift packages).
+## 🙏 Acknowledgements
+
+PocketCode stands on the shoulders of great open-source projects:
+[Runestone](https://github.com/simonbs/Runestone) and [TreeSitterLanguages](https://github.com/simonbs/TreeSitterLanguages),
+[Tree-sitter](https://tree-sitter.github.io), [ZIPFoundation](https://github.com/weichsel/ZIPFoundation),
+[Prettier](https://prettier.io), [Sucrase](https://github.com/alangpierce/sucrase) and [marked](https://marked.js.org).
+
+## 📄 License
+
+PocketCode is released under the [MIT License](LICENSE).
+
+<p align="center"><sub>Made with ❤️ for coding on the go.</sub></p>

@@ -32,7 +32,7 @@ enum DemoMode {
 
         switch screen {
         case "home":
-            app.openProject(aurora, openInitialFile: false, switchToEditor: false)
+            openAurora()
             app.selectedTab = .home
         case "projects":
             app.selectedTab = .projects
